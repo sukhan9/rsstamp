@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stamp Creator Studio | R.S Enterprises Baddi — Design Your Own Stamp</title>
+  <meta name="description" content="Canvas-style Stamp Design Studio by R.S Enterprises Baddi. Design custom Pre-Ink Sun Stamper & Rubber Stamps in English, Hindi, or Punjabi with drag-drop layout, logo upload, PNG/PDF/SVG export & WhatsApp ordering." />
+  <link rel="canonical" href="https://rsstamp.com/creator.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="studio-shell is-easy-mode">
+    <!-- STUDIO TOP BAR -->
+    <div class="studio-topbar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h1 style="font-size:1.1rem;margin:0;">Design Your Stamp</h1>
+        <span class="badge badge-navy" id="studioModelBadge">Size A (Type-A) &bull; 23x63mm</span>
+        <span class="badge mode-badge-easy" id="studioActiveModeBadge">&#9889; Easy Mode</span>
+        <span class="badge badge-blue studio-adv-only" id="studioDesignRefBadge">Draft</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="studio-mode-switch" role="group" aria-label="Editor Mode">
+          <button type="button" class="studio-mode-btn mode-easy active" id="modeEasyBtn">&#9889; Easy Mode</button>
+          <button type="button" class="studio-mode-btn mode-advance" id="modeAdvancedBtn">&#128736;&#65039; Advance Mode</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm studio-adv-only" id="studioUndoBtn">Undo</button>
+        <button type="button" class="btn btn-outline btn-sm studio-adv-only" id="studioRedoBtn">Redo</button>
+        <button type="button" class="btn btn-outline btn-sm studio-adv-only" id="studioSaveDesignBtn">Save Design</button>
+        <button type="button" class="btn btn-outline btn-sm studio-adv-only" id="studioShareBtn">Share Link</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="studioResetBtn">Reset</button>
+      </div>
+    </div>
+    <div class="mode-highlight-banner" id="studioModeHintBar">
+      <span><strong id="studioModeHintTitle">&#9889; Easy Mode Active:</strong> <span id="studioModeHintDesc">Just pick a template, type your stamp text, and order in 3 quick steps.</span></span>
+      <button type="button" class="btn btn-outline btn-sm" id="studioModeQuickToggleBtn" style="min-height:28px;padding:3px 10px;font-size:0.76rem;">Switch to Advance Mode &rarr;</button>
+    </div>
+
+    <!-- WORKSPACE (EASY 2-COL BY DEFAULT, ADVANCED 3-COL ON TOGGLE) -->
+    <div class="studio-grid studio-easy-mode" id="stampStudioRoot">
+      <!-- SIMPLE 3-STEP CUSTOMER PANEL (DEFAULT) -->
+      <section class="studio-easy-panel" id="studioEasyPanel" aria-label="Simple 3-Step Stamp Designer">
+        <!-- STEP 1: TEMPLATE, SIZE & INK -->
+        <div class="studio-step-card">
+          <div class="studio-step-head">
+            <span class="studio-step-num">1</span>
+            <strong style="color:var(--navy);">Choose Template, Size &amp; Ink</strong>
+          </div>
+          <div class="field mb-2">
+            <label for="easyTemplateSelect">Quick Start Template</label>
+            <select class="select" id="easyTemplateSelect" style="background:var(--surface);"></select>
+          </div>
+          <div class="profession-pills mb-2" id="easyQuickTemplatePills"></div>
+          <div class="form-grid form-grid-2 mb-2">
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label for="easySizeSelect">Stamp Size</label>
+                <button type="button" class="btn btn-ghost btn-sm" id="easySizeChartBtn" style="padding:1px 4px;min-height:20px;font-size:0.72rem;color:var(--royal-600);">Size Chart</button>
+              </div>
+              <select class="select" id="easySizeSelect" style="background:var(--surface);"></select>
+            </div>
+            <div class="field">
+              <label for="easyKindSelect">Stamp Type</label>
+              <select class="select" id="easyKindSelect" style="background:var(--surface);"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Ink Colour</label>
+            <div class="easy-ink-grid" id="easyInkGrid"></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: TYPE YOUR STAMP TEXT -->
+        <div class="studio-step-card">
+          <div class="studio-step-head" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="studio-step-num">2</span>
+              <strong style="color:var(--navy);">Type Your Stamp Text</strong>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="easyAddLineBtn" style="min-height:28px;padding:3px 10px;font-size:0.76rem;">+ Add Line</button>
+          </div>
+
+          <div id="easyTextLinesHost" class="form-grid" style="gap:8px;"></div>
+
+          <div class="form-grid form-grid-2 mt-2">
+            <div class="field">
+              <label for="easyFontSelect">Font / Language</label>
+              <select class="select" id="easyFontSelect" style="background:var(--surface);">
+                <option value="Plus Jakarta Sans">English (Clean Modern)</option>
+                <option value="Merriweather">English (Classic Serif)</option>
+                <option value="Oswald">English (Bold Condensed)</option>
+                <option value="Noto Sans Devanagari">Hindi (हिन्दी)</option>
+                <option value="Noto Sans Gurmukhi">Punjabi (ਪੰਜਾਬੀ)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="easyBorderSelect">Border</label>
+              <select class="select" id="easyBorderSelect" style="background:var(--surface);">
+                <option value="single">Single Border</option>
+                <option value="double">Double Border</option>
+                <option value="none">No Border</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              &#128247; Upload Logo (Optional)
+              <input type="file" id="easyLogoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="easyRemoveLogoBtn" style="display:none;">Remove Logo</button>
+            <span class="text-xs text-muted" id="easyLogoStatus"></span>
+          </div>
+        </div>
+
+        <!-- STEP 3: QUANTITY, PRICE & ORDER -->
+        <div class="studio-step-card" style="background:var(--surface);border-color:var(--royal);">
+          <div class="studio-step-head">
+            <span class="studio-step-num">3</span>
+            <strong style="color:var(--navy);">Confirm &amp; Order</strong>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="text-sm fw-600">Quantity:</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="easyQtyMinusBtn" style="min-width:34px;">-</button>
+              <strong id="easyQtyValue" style="min-width:24px;text-align:center;">1</strong>
+              <button type="button" class="btn btn-secondary btn-sm" id="easyQtyPlusBtn" style="min-width:34px;">+</button>
+            </div>
+            <div style="text-align:right;">
+              <div class="text-xs text-muted">Refill later: <strong id="easyRefillPrice">₹75</strong></div>
+              <div style="font-size:1.15rem;font-weight:800;color:var(--royal);" id="easyTotalPrice">₹430</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="easyOrderBtn" style="width:100%;">Review &amp; Order on WhatsApp &rarr;</button>
+          <div style="display:flex;justify-content:center;gap:14px;margin-top:8px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="easyDownloadPngBtn" style="font-size:0.78rem;">Download Preview PNG</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="easyShareBtn" style="font-size:0.78rem;">Copy Design Link</button>
+          </div>
+          <div id="easyShareToast" class="alert-info mt-1" style="display:none;font-size:0.78rem;"></div>
+        </div>
+      </section>
+
+      <!-- LEFT SIDEBAR: TOOLS & ASSETS (ADVANCED MODE) -->
+      <aside class="studio-sidebar-left" aria-label="Design tools">
+        <div class="studio-tool-tabs" role="tablist">
+          <button type="button" class="studio-tool-tab active" data-studio-tab="templates">Templates</button>
+          <button type="button" class="studio-tool-tab" data-studio-tab="text">Text</button>
+          <button type="button" class="studio-tool-tab" data-studio-tab="borders">Borders</button>
+          <button type="button" class="studio-tool-tab" data-studio-tab="logo">Logo</button>
+          <button type="button" class="studio-tool-tab" data-studio-tab="symbols">Symbols</button>
+          <button type="button" class="studio-tool-tab" data-studio-tab="layers">Layers</button>
+        </div>
+
+        <!-- TAB: TEMPLATES -->
+        <div class="studio-tool-pane active" id="tool-templates">
+          <div class="field mb-2">
+            <label for="templateSearchInput">Search Templates</label>
+            <input class="input" id="templateSearchInput" type="search" placeholder="Search Doctor, Principal, Cash..." />
+          </div>
+          <div class="profession-pills mb-2" id="templateCatFilters"></div>
+          <div class="template-thumb-grid" id="studioTemplatesGrid"></div>
+
+          <div class="mt-3" style="border-top:1px solid var(--border);padding-top:12px;">
+            <strong class="text-xs text-navy">Saved Designs on Device</strong>
+            <div id="studioSavedDesignsList" class="form-grid mt-1" style="gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB: TEXT -->
+        <div class="studio-tool-pane" id="tool-text">
+          <div class="form-grid">
+            <div class="field">
+              <label for="addTextLangSelect">Script / Language</label>
+              <select class="select" id="addTextLangSelect">
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिन्दी — Devanagari)</option>
+                <option value="pa">Punjabi (ਪੰਜਾਬੀ — Gurmukhi)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="addTextInput">New Text Element</label>
+              <input class="input" id="addTextInput" type="text" placeholder="Type text line to add" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addTextBtn">+ Add Straight Text</button>
+            <button type="button" class="btn btn-outline btn-sm" id="addCurvedTopBtn">+ Add Top Curved Arc Text</button>
+            <button type="button" class="btn btn-outline btn-sm" id="addCurvedBottomBtn">+ Add Bottom Curved Arc Text</button>
+          </div>
+          <p class="text-xs text-muted mt-2 mb-0">Tip: Click any text directly on the canvas to drag, resize, rotate, or edit its font &amp; spacing in the right panel.</p>
+        </div>
+
+        <!-- TAB: BORDERS & SHAPES -->
+        <div class="studio-tool-pane" id="tool-borders">
+          <div class="form-grid">
+            <div class="field">
+              <label for="borderStyleSelect">Outer Border Style</label>
+              <select class="select" id="borderStyleSelect">
+                <option value="single">Single Border</option>
+                <option value="double">Double Border</option>
+                <option value="dashed">Dashed Border</option>
+                <option value="none">No Border</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="borderThicknessRange">Border Thickness (<span id="borderThicknessVal">2.5</span> px)</label>
+              <input id="borderThicknessRange" type="range" min="1" max="6" step="0.5" value="2.5" />
+            </div>
+            <div class="field">
+              <label for="stampMarginRange">Inner Safe Margin (<span id="stampMarginVal">2.0</span> mm)</label>
+              <input id="stampMarginRange" type="range" min="1" max="5" step="0.5" value="2" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;">
+              <input type="checkbox" id="innerRingCheckbox" /> Add Inner Circular / Divider Ring
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="addShapeLineBtn">+ Divider Line</button>
+              <button type="button" class="btn btn-outline btn-sm" id="addShapeRectBtn">+ Inner Box</button>
+              <button type="button" class="btn btn-outline btn-sm" id="addShapeCircleBtn">+ Inner Circle</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: LOGO UPLOAD -->
+        <div class="studio-tool-pane" id="tool-logo">
+          <div class="form-grid">
+            <div class="field">
+              <label for="studioLogoInput">Upload Logo (PNG, JPG or SVG)</label>
+              <input class="input" id="studioLogoInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="padding:6px;" />
+            </div>
+            <div class="field">
+              <label for="logoCropSelect">Logo Mask / Crop</label>
+              <select class="select" id="logoCropSelect">
+                <option value="none">Original Aspect</option>
+                <option value="square">Square Crop</option>
+                <option value="circle">Circular Crop</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="logoContrastRange">Contrast (<span id="logoContrastVal">120</span>%)</label>
+              <input id="logoContrastRange" type="range" min="70" max="220" value="120" />
+            </div>
+            <div class="field">
+              <label for="logoBgThresholdRange">White Background Removal (<span id="logoBgThresholdVal">220</span>)</label>
+              <input id="logoBgThresholdRange" type="range" min="140" max="250" value="220" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;">
+              <input type="checkbox" id="logoTintInkCheck" checked /> Convert to Stamp Ink Colour (Monochrome)
+            </label>
+            <div id="logoWarningBox" class="alert-warn" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- TAB: SYMBOLS -->
+        <div class="studio-tool-pane" id="tool-symbols">
+          <p class="text-xs text-muted">Click any symbol to place it on your stamp canvas:</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="studioSymbolsGrid"></div>
+        </div>
+
+        <!-- TAB: LAYERS -->
+        <div class="studio-tool-pane" id="tool-layers">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong class="text-xs text-navy">Canvas Elements</strong>
+            <span class="text-xs text-muted">Click to select</span>
+          </div>
+          <div id="studioLayersList" class="form-grid" style="gap:6px;"></div>
+        </div>
+      </aside>
+
+      <!-- CENTER WORKSPACE: INTERACTIVE CANVAS -->
+      <section class="studio-center" aria-label="Interactive Stamp Canvas">
+        <div class="studio-canvas-toolbar" style="justify-content:flex-end;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.75rem;font-weight:600;">
+              <input type="checkbox" id="showGuidesCheck" checked /> Guides
+            </label>
+            <button type="button" class="btn btn-outline btn-sm" id="zoomOutBtn" aria-label="Zoom out" style="min-height:26px;padding:2px 8px;">-</button>
+            <span class="text-xs fw-700" id="zoomLevelLabel">100%</span>
+            <button type="button" class="btn btn-outline btn-sm" id="zoomInBtn" aria-label="Zoom in" style="min-height:26px;padding:2px 8px;">+</button>
+          </div>
+        </div>
+
+        <div class="studio-stage">
+          <canvas id="studioCanvas" aria-label="Interactive stamp editor canvas"></canvas>
+        </div>
+
+        <div class="warnings-stack" id="studioWarningsStack"></div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: STAMP MODEL, ELEMENT PROPERTIES, PRICE & EXPORT -->
+      <aside class="studio-sidebar-right" aria-label="Stamp settings and order">
+        <!-- MODEL & INK -->
+        <div class="form-grid" style="gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div class="field">
+            <label for="studioKindSelect">Stamp Type</label>
+            <select class="select" id="studioKindSelect"></select>
+          </div>
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="studioSizeSelect">Stamp Size (15 Models)</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="openSizeChartBtn" style="padding:2px 6px;min-height:24px;font-size:0.75rem;color:var(--royal-600);">Size Chart</button>
+            </div>
+            <select class="select" id="studioSizeSelect"></select>
+          </div>
+          <div class="field">
+            <label>Ink Colour</label>
+            <div class="ink-dots-bar" id="studioInkDots"></div>
+          </div>
+        </div>
+
+        <!-- SELECTED ELEMENT INSPECTOR -->
+        <div id="elementInspectorBox" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div class="text-xs fw-700 text-navy mb-1">Selected Element Properties</div>
+          <div id="elementInspectorContent" class="text-xs text-muted">Click any text, logo, or symbol on the canvas to edit its properties.</div>
+        </div>
+
+        <!-- PRICING & QUANTITY -->
+        <div class="form-grid" style="gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label for="studioQtyInput" class="text-sm fw-600">Quantity</label>
+            <input class="input" id="studioQtyInput" type="number" min="1" max="500" value="1" style="width:84px;text-align:center;" />
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:0.86rem;">
+            <div style="display:flex;justify-content:space-between;"><span>Unit M.R.P.</span><strong id="studioUnitPrice">₹430</strong></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px;"><span>Refilling Rate (later)</span><strong id="studioRefillPrice">₹75</strong></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:1rem;">
+              <strong>Total M.R.P.</strong><strong class="text-royal" id="studioTotalPrice">₹430</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER & EXPORTS -->
+        <div class="form-grid" style="gap:8px;">
+          <button type="button" class="btn btn-primary btn-lg" id="openOrderReviewBtn">Review &amp; Order Stamp</button>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" id="exportPngBtn">PNG</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportPdfBtn">PDF</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exportSvgBtn">SVG</button>
+          </div>
+        </div>
+
+        <div id="studioShareToast" class="alert-info" style="display:none;font-size:0.8rem;"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ORDER REVIEW & WHATSAPP CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="orderReviewModal" aria-hidden="true" role="dialog" aria-label="Review Stamp Order">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Review Your Stamp Order</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeOrderReviewBtn">Close &times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div class="card" style="padding:12px;text-align:center;background:#FCFCFA;">
+              <img id="reviewPreviewImg" src="" alt="Final stamp design preview" style="max-width:100%;height:auto;margin:0 auto;" />
+            </div>
+            <div class="mt-2 text-xs" id="reviewSpecsSummary"></div>
+          </div>
+
+          <form id="reviewOrderForm" class="form-grid">
+            <div class="field">
+              <label for="revCustName">Customer Name *</label>
+              <input class="input" id="revCustName" type="text" required placeholder="Full name" />
+            </div>
+            <div class="field">
+              <label for="revCustPhone">Phone / WhatsApp *</label>
+              <input class="input" id="revCustPhone" type="tel" required placeholder="10-digit mobile" />
+            </div>
+            <div class="field">
+              <label for="revCustCompany">Company / Clinic (Optional)</label>
+              <input class="input" id="revCustCompany" type="text" placeholder="Optional" />
+            </div>
+            <div class="field">
+              <label for="revDelivery">Pickup or Delivery *</label>
+              <select class="select" id="revDelivery" required>
+                <option value="Shop Pickup (Opp. S P Office, Baddi)">Shop Pickup (Opp. S P Office, Baddi)</option>
+                <option value="Delivery in Baddi / Industrial Area">Delivery in Baddi / Industrial Area</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="revNotes">Additional Instructions</label>
+              <input class="input" id="revNotes" type="text" placeholder="Urgent requirement, special notes..." />
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.84rem;font-weight:600;color:var(--heading);">
+              <input type="checkbox" id="revSpellCheck" required style="margin-top:3px;" />
+              <span>I have checked the spelling, design and stamp details.</span>
+            </label>
+            <button type="button" class="btn btn-primary btn-lg" id="revRazorpayPayBtn" style="display:none;">Pay Online with Razorpay (UPI / Card)</button>
+            <button type="submit" class="btn btn-whatsapp btn-lg" id="revWhatsappSubmitBtn">Save Design &amp; Order on WhatsApp</button>
+          </form>
+        </div>
+        <div id="reviewOrderResult" class="alert-success mt-2" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIZE CHART MODAL -->
+  <div class="modal-backdrop" id="sizeChartModal" aria-hidden="true" role="dialog" aria-label="Official Stamp Size Chart">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>Sun Stamper &mdash; R.S Enterprises Size Chart</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeSizeChartModalBtn">Close &times;</button>
+      </div>
+      <div class="modal-body" style="padding:10px;">
+        <img src="images/size-chart.webp" alt="Sun Stamper R.S Enterprises official stamp size chart" style="width:100%;height:auto;border-radius:6px;" />
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/stamp-studio.js"></script>
+</body>
+</html>

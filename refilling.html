@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stamp Refilling Baddi | Pre-Ink Refill Calculator &amp; Rates — R.S Enterprises</title>
+  <meta name="description" content="In-shop pre-ink stamp refilling in Baddi, HP (₹50–₹100 by stamp size). Select your stamp model and ink colour (Blue, Red, Green, Purple, Black) to check exact rates." />
+  <link rel="canonical" href="https://rsstamp.com/refilling.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <div class="eyebrow">Stamp Refilling Baddi &bull; ₹50 to ₹100</div>
+        <h1>Interactive Stamp Refilling Guide &amp; Rates</h1>
+        <p>Select your stamp model and ink colour to check exact refilling rates and compatible Sun Stamper / pre-ink options.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items:start;gap:28px;">
+          <!-- INTERACTIVE REFILL CALCULATOR -->
+          <div class="card">
+            <h2>Check Your Stamp Refill Price</h2>
+            <div class="form-grid mt-1">
+              <div class="field">
+                <label for="refillModelSelect">1. Select Stamp Model / Size</label>
+                <select class="select" id="refillModelSelect"></select>
+              </div>
+              <div class="field">
+                <label>2. Select Compatible Ink Colour</label>
+                <div class="ink-dots-bar" id="refillColorSelector"></div>
+              </div>
+            </div>
+
+            <div class="alert-info mt-2" id="refillResultBox"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+              <a class="btn btn-whatsapp" id="refillWhatsAppBtn" target="_blank" rel="noopener" href="#">Book Refill on WhatsApp</a>
+              <a class="btn btn-outline" href="contact.html">Shop Directions</a>
+            </div>
+          </div>
+
+          <!-- VISUAL DEMONSTRATION -->
+          <div class="card" style="padding:14px;">
+            <div class="card-media" style="aspect-ratio:16/10;">
+              <img src="images/stamp-refilling.webp" alt="Pre-ink stamp refilling demonstration with ink dropper bottle" />
+            </div>
+            <div class="mt-2">
+              <h3>Refilling Process</h3>
+              <ol style="margin:6px 0 0 18px;padding:0;font-size:0.9rem;color:var(--body);display:grid;gap:6px;">
+                <li>Bring your pre-ink stamp to Village Katha, Opp. S P Office, Baddi.</li>
+                <li>Match the original ink colour (Blue, Red, Green, Purple, or Black) to avoid colour mixing.</li>
+                <li>Compatible pre-ink formula is applied directly to the foam reservoir so impressions stay crisp.</li>
+              </ol>
+            </div>
+            <div class="card-media mt-2" style="aspect-ratio:16/9;">
+              <img src="images/ink-bottles-5colors.webp" alt="5 compatible stamp ink colours: Blue, Red, Green, Purple and Black" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL COMPARISON TABLE -->
+        <div class="mt-4">
+          <h2>Refilling Price Comparison by Stamp Size</h2>
+          <div class="table-wrap mt-2">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Type</th>
+                  <th>Dimensions</th>
+                  <th>Shape</th>
+                  <th>Refilling Price</th>
+                  <th>New Stamp M.R.P.</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="refillPriceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-4" style="max-width:920px;">
+          <h2>Refilling Questions</h2>
+          <div class="faq-list mt-2" id="refillFaqHost"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

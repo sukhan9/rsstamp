@@ -1,0 +1,31 @@
+R.S ENTERPRISES WEBSITE — HOSTINGER DEPLOYMENT & DATABASE GUIDE
+==================================================================
+
+1. CREATE MYSQL DATABASE IN HOSTINGER:
+   - Log into Hostinger hPanel -> Websites -> Manage -> Databases -> Management.
+   - Create a new MySQL Database and User (example: u123456789_rsdb / u123456789_admin) and save the password.
+   - Click "Enter phpMyAdmin" next to the new database -> open the "Import" tab -> choose "database/hostinger_schema.sql" -> click Import.
+     (Even if you skip phpMyAdmin import, api/db.php automatically creates the 6 tables on first connection.)
+
+2. CONFIGURE api/config.php:
+   - Open "api/config.php" and fill in your Hostinger MySQL details under 'db':
+       'host' => 'localhost',
+       'name' => 'YOUR_HOSTINGER_DB_NAME',
+       'user' => 'YOUR_HOSTINGER_DB_USER',
+       'pass' => 'YOUR_HOSTINGER_DB_PASSWORD',
+   - Change 'hmac_secret' to a long random string.
+   - Create one mailbox in Hostinger hPanel -> Emails (e.g. orders@yourdomain.com) and set:
+       'from_email' => 'orders@yourdomain.com',
+     for reliable PHP mail() delivery to bbrs355@gmail.com.
+
+3. UPLOAD WEBSITE FILES TO HOSTINGER:
+   - Log into Hostinger hPanel -> File Manager -> open "public_html".
+   - Upload "rs-enterprises-website.zip" and click Extract (or upload all files/folders from this folder directly into public_html).
+   - Ensure index.html, admin.html, api/, database/, data/, uploads/, css/, js/, and images/ sit directly inside public_html.
+   - Ensure "data/" and "uploads/orders/" have writable permissions (755).
+
+4. ACCESS ADMIN PANEL:
+   - Open https://yourdomain.com/admin.html
+   - Default initial password: 174103
+   - Immediately go to Website & Security -> Update Server Admin Password to set a strong password (6-64 characters).
+   - Check the top-right badge in Admin Panel: it will show "Backend: Hostinger PHP + MySQL" once MySQL is connected.

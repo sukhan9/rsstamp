@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Admin Console | R.S Enterprises Baddi</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    @media print {
+      #site-header-mount, #site-footer-mount, .page-banner, #adminLockScreen, .admin-sidebar, .admin-mobile-bar, .admin-command-bar, .no-print, #adminToast { display: none !important; }
+      .admin-layout { display: block !important; }
+      .card, .invoice-sheet { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container flex-between">
+        <div>
+          <span class="eyebrow-light">Hostinger PHP &amp; MySQL &bull; Advanced Console</span>
+          <h1>R.S Enterprises &mdash; Operations &amp; Analytics</h1>
+          <p>
+            Full control over orders, bulk production stages, stamp designs, multi-line GST invoices, WhatsApp CRM, media uploads, live storefront editing, staff roles &amp; reports.
+          </p>
+        </div>
+        <div id="adminHeaderActions" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+          <span class="badge" id="adminBackendBadge" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.25);">Checking backend...</span>
+          <span class="badge" id="adminUserBadge" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.25);">Owner</span>
+          <button type="button" class="btn btn-outline-light btn-sm" id="headerNotifBtn">&#128276; Alerts <span id="headerNotifCount" class="badge badge-red" style="margin-left:4px;display:none;">0</span></button>
+          <button type="button" class="btn btn-primary btn-sm" id="adminPublishLiveBtn">Publish Live</button>
+          <button type="button" class="btn btn-outline-light btn-sm" id="adminLockBtn">Sign Out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- SERVER-AUTHENTICATED LOGIN CARD -->
+        <div id="adminLockScreen" class="card" style="max-width:480px;margin:16px auto;">
+          <span class="badge badge-navy mb-1">Hostinger PHP &amp; MySQL Auth</span>
+          <h2>Sign In to Admin Console</h2>
+          <p class="text-sm">
+            Authenticates against your Hostinger PHP &amp; MySQL backend (<code>api/orders.php</code>) using an HMAC session token. Leave username as <code>owner</code> for Owner login, or enter a Staff username.
+          </p>
+          <form id="adminLoginForm" class="form-grid mt-2">
+            <div class="field">
+              <label for="adminUsernameInput">Username</label>
+              <input class="input" id="adminUsernameInput" type="text" autocomplete="username" value="owner" placeholder="owner or staff username" />
+            </div>
+            <div class="field">
+              <label for="adminPasswordInput">Password</label>
+              <input class="input" id="adminPasswordInput" type="password" autocomplete="current-password" required placeholder="Enter password" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" id="adminLoginSubmitBtn">Sign In</button>
+          </form>
+          <p id="adminLoginError" class="text-red text-sm fw-700 mt-1" style="display:none;"></p>
+
+          <div id="adminLocalPreviewBox" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+            <p class="text-xs text-muted mb-1">
+              <strong>No live Hostinger PHP server detected</strong> (e.g. viewing via <code>file://</code> or static preview). Open local browser workspace to preview and export <code>config.js</code>.
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminLocalPreviewBtn">Open Local Browser Workspace</button>
+          </div>
+        </div>
+
+        <!-- 15-MODULE ADVANCED WORKSPACE -->
+        <div id="adminWorkspace" style="display:none;">
+          <!-- TOP GLOBAL COMMAND BAR -->
+          <div class="admin-command-bar no-print">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div class="studio-mode-switch" role="group" aria-label="Admin Console Mode">
+                <button type="button" class="studio-mode-btn mode-easy" id="adminModeEasyBtn">&#9889; Easy Mode</button>
+                <button type="button" class="studio-mode-btn mode-advance active" id="adminModeAdvanceBtn">&#128736;&#65039; Advance Mode</button>
+              </div>
+              <span class="badge mode-badge-advance" id="adminModeStatusBadge">&#128736;&#65039; Advance Mode: All 15 Modules</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
+              <input class="input" id="adminGlobalSearch" type="search" placeholder="Quick search orders, customers, phone, ID..." style="min-height:38px;" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm" id="cmdNewWalkinBtn">+ Walk-in Order</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cmdNewInvoiceBtn">&#129534; New Invoice</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" id="cmdWhatsappBtn">&#128172; WhatsApp</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="dashRefreshBtn">&#8635; Refresh</button>
+            </div>
+          </div>
+
+          <!-- MOBILE QUICK NAVIGATION BAR -->
+          <div class="admin-mobile-bar no-print">
+            <button type="button" class="btn btn-navy btn-sm" id="openAdminMobileMenuBtn">&#9776; All Modules</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-tab="dashboard">&#128202; Dashboard</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-tab="orders">&#128230; Orders</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-tab="designs">&#127912; Designs</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-tab="invoices">&#129534; Invoices</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-tab="whatsapp">&#128172; WhatsApp</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-tab="notifications">&#128276; Alerts</button>
+          </div>
+
+          <div class="admin-kpi-grid mb-3" id="adminKpiGrid"></div>
+
+          <div class="admin-mobile-backdrop" id="adminMobileBackdrop"></div>
+
+          <div class="admin-layout">
+            <!-- SIDEBAR NAVIGATION -->
+            <aside class="admin-sidebar no-print" id="adminSidebarNav" aria-label="Admin Modules">
+              <div class="flex-between mb-1" id="adminSidebarMobileHead" style="display:none;padding:0 6px 8px;border-bottom:1px solid var(--border);">
+                <strong class="text-sm text-navy">Admin Modules</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="closeAdminMobileMenuBtn">&times;</button>
+              </div>
+
+              <div class="admin-nav-group">Overview</div>
+              <button type="button" class="admin-nav-btn active" data-admin-tab="dashboard"><span>&#128202; Dashboard</span></button>
+              <button type="button" class="admin-nav-btn" data-admin-tab="notifications"><span>&#128276; Notifications</span><span class="admin-nav-pill alert" id="sideNotifPill" style="display:none;">0</span></button>
+
+              <div class="admin-nav-group">Orders &amp; Customers</div>
+              <button type="button" class="admin-nav-btn" data-admin-tab="orders"><span>&#128230; Orders</span><span class="admin-nav-pill" id="sideOrdersPill">0</span></button>
+              <button type="button" class="admin-nav-btn" data-admin-tab="designs"><span>&#127912; Stamp Designs</span><span class="admin-nav-pill" id="sideDesignsPill">0</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="b2b"><span>&#127981; B2B Enquiries</span><span class="admin-nav-pill" id="sideB2BPill">0</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="customers"><span>&#128101; Customers</span></button>
+              <button type="button" class="admin-nav-btn" data-admin-tab="invoices"><span>&#129534; Invoices (PDF)</span></button>
+              <button type="button" class="admin-nav-btn" data-admin-tab="whatsapp"><span>&#128172; WhatsApp</span></button>
+
+              <div class="admin-nav-group admin-adv-only">Storefront &amp; Catalogue</div>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="products"><span>&#128717;&#65039; Products &amp; Stock</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="categories"><span>&#128193; Categories</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="media"><span>&#128444;&#65039; Media Manager</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="website"><span>&#128221; Website Editor</span></button>
+
+              <div class="admin-nav-group admin-adv-only">System &amp; Analytics</div>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="reports"><span>&#128200; Reports (CSV)</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="security"><span>&#128272; Security &amp; Staff</span></button>
+              <button type="button" class="admin-nav-btn admin-adv-only" data-admin-tab="settings"><span>&#9881;&#65039; Settings</span></button>
+            </aside>
+
+            <!-- CONTENT PANES -->
+            <div>
+              <!-- 1. DASHBOARD -->
+              <div class="admin-pane active" id="pane-dashboard">
+                <div class="grid-2 mb-3 admin-adv-only">
+                  <div class="card">
+                    <div class="flex-between mb-1">
+                      <h3 class="mb-0">7-Day Order &amp; Revenue Trend</h3>
+                      <span class="badge badge-blue">Live Analytics</span>
+                    </div>
+                    <p class="text-xs mb-1">Daily orders and revenue from recorded submissions.</p>
+                    <div class="admin-chart-box" id="dashTrendChart"></div>
+                  </div>
+                  <div class="card">
+                    <div class="flex-between mb-1">
+                      <h3 class="mb-0">Priority Action Queue</h3>
+                      <span class="badge badge-amber" id="dashPriorityBadge">0 pending</span>
+                    </div>
+                    <p class="text-xs mb-1">Orders needing immediate review, approval, or pickup.</p>
+                    <div id="dashPriorityQueue"></div>
+                  </div>
+                </div>
+
+                <div class="grid-2 mb-3">
+                  <div class="card">
+                    <h3 class="mb-1">Order Pipeline &amp; Payment Health</h3>
+                    <div id="dashPaymentSummary" class="mb-2"></div>
+                    <div id="dashStatusBars"></div>
+                  </div>
+                  <div class="card">
+                    <div class="flex-between mb-1">
+                      <h3 class="mb-0">Low-Stock &amp; Top Demand</h3>
+                      <span class="badge badge-amber" id="lowStockBadge">0 alerts</span>
+                    </div>
+                    <div id="dashLowStockList" class="mb-2"></div>
+                    <h4 class="text-sm mb-1" style="padding-top:10px;border-top:1px solid var(--border);">Top Stamp Sizes / Services</h4>
+                    <div id="dashPopularList"></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h3 class="mb-1">Recent Activity Feed</h3>
+                  <div id="dashActivityList"></div>
+                </div>
+              </div>
+
+              <!-- 2. NOTIFICATIONS -->
+              <div class="admin-pane" id="pane-notifications">
+                <div class="card">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128276; Notifications &amp; Order Alerts</h2>
+                      <p class="text-sm mb-0">New orders, B2B enquiries, artwork revisions, and low-stock warnings.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                      <label class="text-xs fw-700" style="display:flex;align-items:center;gap:6px;">
+                        <input type="checkbox" id="notifAutoPollToggle" checked /> Auto-check every 45s
+                      </label>
+                      <button type="button" class="btn btn-secondary btn-sm" id="notifMarkAllReadBtn">Mark All Read</button>
+                    </div>
+                  </div>
+                  <div id="notificationsListContainer"></div>
+                </div>
+              </div>
+
+              <!-- 3. ORDERS -->
+              <div class="admin-pane" id="pane-orders">
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128230; Orders Management</h2>
+                      <p class="text-sm mb-0">Bulk actions, multi-filters, accept/reject workflow, artwork proofs, invoices &amp; WhatsApp.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+                      <button type="button" class="btn btn-outline btn-sm" id="toggleWalkinBtn">+ Walk-in Order</button>
+                      <button type="button" class="btn btn-ghost btn-sm" id="clearCompletedBtn">Clear Completed</button>
+                    </div>
+                  </div>
+
+                  <div class="form-grid form-grid-4 mb-2 no-print">
+                    <input class="input" id="ordSearchInput" type="search" placeholder="Search name, phone, ID..." />
+                    <select class="select" id="ordStatusFilter">
+                      <option value="All">All Statuses</option>
+                      <option value="New Enquiry">New Enquiry</option>
+                      <option value="Artwork Reviewing">Artwork Reviewing</option>
+                      <option value="Awaiting Customer Approval">Awaiting Customer Approval</option>
+                      <option value="Approved for Production">Approved for Production</option>
+                      <option value="In Production">In Production</option>
+                      <option value="Ready for Pickup">Ready for Pickup</option>
+                      <option value="Completed">Completed</option>
+                      <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <select class="select" id="ordPaymentFilter">
+                      <option value="All">All Payments</option>
+                      <option value="Unpaid">Unpaid</option>
+                      <option value="Advance Paid">Advance Paid</option>
+                      <option value="Paid in Full">Paid in Full</option>
+                      <option value="Refunded">Refunded</option>
+                    </select>
+                    <select class="select" id="ordDateFilter">
+                      <option value="all">All Dates</option>
+                      <option value="today">Today</option>
+                      <option value="7d">Last 7 Days</option>
+                      <option value="30d">Last 30 Days</option>
+                    </select>
+                  </div>
+
+                  <!-- BULK ACTION BAR -->
+                  <div class="admin-bulk-bar admin-adv-only no-print" id="ordersBulkBar">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                      <label class="text-xs fw-700" style="display:flex;align-items:center;gap:6px;">
+                        <input type="checkbox" id="ordSelectAllCheck" /> Select All
+                      </label>
+                      <strong class="text-xs text-navy" id="ordBulkCount">0 selected</strong>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-primary btn-sm" data-bulk-status="Approved for Production">Accept Selected</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-bulk-status="In Production">In Production</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-bulk-status="Ready for Pickup">Ready</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-bulk-status="Completed">Complete</button>
+                      <button type="button" class="btn btn-outline-danger btn-sm" id="ordBulkDeleteBtn">Delete Selected</button>
+                    </div>
+                  </div>
+
+                  <form id="walkinOrderForm" class="card mb-2" style="display:none;background:var(--bg);padding:16px;">
+                    <strong class="mb-1" style="display:block;">Log Walk-in / Phone Order</strong>
+                    <div class="form-grid form-grid-3 mb-1">
+                      <input class="input" id="wkName" type="text" required placeholder="Customer Name *" />
+                      <input class="input" id="wkPhone" type="tel" required placeholder="Phone / WhatsApp *" />
+                      <select class="select" id="wkSize"></select>
+                    </div>
+                    <div class="form-grid form-grid-3 mb-1">
+                      <select class="select" id="wkInk">
+                        <option value="Blue">Blue Ink</option>
+                        <option value="Red">Red Ink</option>
+                        <option value="Green">Green Ink</option>
+                        <option value="Purple">Purple Ink</option>
+                        <option value="Black">Black Ink</option>
+                      </select>
+                      <input class="input" id="wkQty" type="number" min="1" value="1" placeholder="Quantity" />
+                      <input class="input" id="wkNotes" type="text" placeholder="Stamp matter or note" />
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button type="submit" class="btn btn-primary btn-sm">Save Order</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="cancelWalkinBtn">Cancel</button>
+                    </div>
+                  </form>
+
+                  <div id="ordersListContainer"></div>
+                </div>
+              </div>
+
+              <!-- 4. STAMP DESIGNS -->
+              <div class="admin-pane" id="pane-designs">
+                <div class="card">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#127912; Customer Stamp Designs</h2>
+                      <p class="text-sm mb-0">Preview, zoom, download PNG proofs, or reopen any saved customer stamp design.</p>
+                    </div>
+                    <input class="input" id="designSearchInput" type="search" placeholder="Search design ref, text, size..." style="max-width:260px;" />
+                  </div>
+                  <div id="stampDesignsGrid" class="grid-3"></div>
+                </div>
+              </div>
+
+              <!-- 5. B2B ENQUIRIES -->
+              <div class="admin-pane" id="pane-b2b">
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#127981; B2B &amp; Pharma Enquiries</h2>
+                      <p class="text-sm mb-0">Manage pharmaceutical plants, industrial quotations, follow-up dates, and WhatsApp responses.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="exportB2BCsvBtn">Export B2B CSV</button>
+                  </div>
+                  <div id="b2bQuotesContainer"></div>
+                </div>
+              </div>
+
+              <!-- 6. CUSTOMERS -->
+              <div class="admin-pane" id="pane-customers">
+                <div class="card">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128101; Customer Directory</h2>
+                      <p class="text-sm mb-0">Customer details, order history, total spend, WhatsApp contact, and saved billing notes.</p>
+                    </div>
+                    <input class="input" id="custSearchInput" type="search" placeholder="Search customer, phone, company..." style="max-width:260px;" />
+                  </div>
+                  <div id="customersContainer"></div>
+                </div>
+              </div>
+
+              <!-- 7. INVOICES (MULTI-LINE PDF) -->
+              <div class="admin-pane" id="pane-invoices">
+                <div class="grid-2" style="align-items:start;">
+                  <div class="card no-print">
+                    <h2 class="mb-1">&#129534; Multi-Line GST Invoice Generator</h2>
+                    <p class="text-xs mb-2">Load any order or build a multi-item invoice with automatic CGST/SGST calculation and PDF export.</p>
+                    <div class="form-grid">
+                      <div class="field">
+                        <label for="invOrderSelect">Load from Order (Optional)</label>
+                        <select class="select" id="invOrderSelect">
+                          <option value="">-- Custom / Manual Invoice --</option>
+                        </select>
+                      </div>
+                      <div class="form-grid form-grid-3">
+                        <div class="field"><label for="invNumber">Invoice #</label><input class="input" id="invNumber" type="text" /></div>
+                        <div class="field"><label for="invDate">Date</label><input class="input" id="invDate" type="date" /></div>
+                        <div class="field">
+                          <label for="invPayStatus">Status</label>
+                          <select class="select" id="invPayStatus">
+                            <option value="Unpaid">Unpaid</option>
+                            <option value="Advance Paid">Advance Paid</option>
+                            <option value="Paid in Full">Paid in Full</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-grid form-grid-2">
+                        <div class="field"><label for="invCustName">Customer Name</label><input class="input" id="invCustName" type="text" placeholder="Customer / Company" /></div>
+                        <div class="field"><label for="invCustPhone">Phone</label><input class="input" id="invCustPhone" type="text" placeholder="Mobile number" /></div>
+                      </div>
+                      <div class="form-grid form-grid-2">
+                        <div class="field"><label for="invCustCompany">Company / Address</label><input class="input" id="invCustCompany" type="text" placeholder="Baddi, HP" /></div>
+                        <div class="field"><label for="invCustGstin">Customer GSTIN (optional)</label><input class="input" id="invCustGstin" type="text" placeholder="02AAAAA0000A1Z5" /></div>
+                      </div>
+
+                      <div style="border-top:1px solid var(--border);padding-top:10px;">
+                        <div class="flex-between mb-1">
+                          <strong class="text-xs text-navy">Invoice Line Items</strong>
+                          <button type="button" class="btn btn-secondary btn-sm" id="invAddItemBtn">+ Add Line Item</button>
+                        </div>
+                        <div id="invItemsEditor" class="form-grid" style="gap:8px;"></div>
+                      </div>
+
+                      <div class="form-grid form-grid-2">
+                        <div class="field"><label for="invDiscount">Discount (₹)</label><input class="input" id="invDiscount" type="number" min="0" step="1" value="0" /></div>
+                        <div class="field">
+                          <label for="invGstRate">GST % (Splits CGST + SGST)</label>
+                          <select class="select" id="invGstRate">
+                            <option value="0">0% (No GST)</option>
+                            <option value="5">5% (2.5% + 2.5%)</option>
+                            <option value="12">12% (6% + 6%)</option>
+                            <option value="18" selected>18% (9% + 9%)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="field"><label for="invNotes">Invoice Notes / Terms</label><input class="input" id="invNotes" type="text" value="Thank you for choosing R.S Enterprises, Baddi!" /></div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary" id="invDownloadPdfBtn">&#128424;&#65039; Print / Download PDF Invoice</button>
+                        <button type="button" class="btn btn-whatsapp" id="invWhatsappBtn">Send on WhatsApp</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invoice-sheet" id="invoicePreviewSheet"></div>
+                </div>
+              </div>
+
+              <!-- 8. WHATSAPP -->
+              <div class="admin-pane" id="pane-whatsapp">
+                <div class="card" style="max-width:780px;">
+                  <h2 class="mb-1">&#128172; Direct WhatsApp Customer Desk</h2>
+                  <p class="text-sm mb-2">Select a customer or order, pick a template, customize if needed, and launch WhatsApp in one click.</p>
+                  <div class="form-grid">
+                    <div class="form-grid form-grid-2">
+                      <div class="field">
+                        <label for="waOrderSelect">Pick Order / Customer</label>
+                        <select class="select" id="waOrderSelect">
+                          <option value="">-- Choose customer or enter phone below --</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="waTemplateSelect">Message Template</label>
+                        <select class="select" id="waTemplateSelect">
+                          <option value="received">Order Received &amp; Reviewing</option>
+                          <option value="proof">Artwork Proof Ready for Approval</option>
+                          <option value="ready">Stamp Ready for Pickup / Delivery</option>
+                          <option value="payment">Payment / Advance Reminder</option>
+                          <option value="b2b">B2B / Pharma Quotation Follow-up</option>
+                          <option value="refill">Stamp Refilling Reminder</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-grid form-grid-2">
+                      <div class="field"><label for="waPhoneInput">Customer WhatsApp Number *</label><input class="input" id="waPhoneInput" type="tel" placeholder="10-digit mobile" /></div>
+                      <div class="field"><label for="waNameInput">Customer Name</label><input class="input" id="waNameInput" type="text" placeholder="Customer name" /></div>
+                    </div>
+                    <div class="field">
+                      <label for="waMessageBox">Message Preview (Editable)</label>
+                      <textarea class="textarea" id="waMessageBox" rows="6"></textarea>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-whatsapp" id="waOpenBtn">Open in WhatsApp</button>
+                      <button type="button" class="btn btn-secondary" id="waCopyBtn">Copy Message</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 9. PRODUCTS, STAMP SIZES & INVENTORY -->
+              <div class="admin-pane" id="pane-products">
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128717;&#65039; Product Catalogue &amp; Pricing</h2>
+                      <p class="text-sm mb-0">Add, edit, or remove products, update prices and stock, and publish live to Hostinger.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-secondary btn-sm" id="addProductRowBtn">+ Add Product</button>
+                      <button type="button" class="btn btn-primary btn-sm" id="saveProductsBtn">Save &amp; Publish Products</button>
+                    </div>
+                  </div>
+                  <div id="adminProductsEditor"></div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h3 class="mb-0">15 Sun Stamper Sizes &amp; Refilling Rates</h3>
+                      <p class="text-xs mb-0">Edit M.R.P., refill rates, max lines, and dimensions.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" id="saveSizesBtn">Save &amp; Publish Sizes</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table id="adminSizesTable">
+                      <thead>
+                        <tr><th>Type</th><th>Dimensions</th><th>Shape</th><th>M.R.P. (₹)</th><th>Refill (₹)</th><th>Max Lines</th><th>Notes</th></tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <h3 class="mb-0">Ready-Made Stamps</h3>
+                    <button type="button" class="btn btn-primary btn-sm" id="saveReadyMadeBtn">Save Ready-Made</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table id="adminReadyMadeTable">
+                      <thead><tr><th>Label</th><th>M.R.P. (₹ or Ask)</th><th>Suggested Size</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h3 class="mb-0">Stock &amp; Low-Stock Thresholds</h3>
+                      <p class="text-xs mb-0">Quick stock adjustments and alert thresholds.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" id="saveInventoryBtn">Save Stock Settings</button>
+                  </div>
+                  <div class="table-wrap">
+                    <table id="adminInventoryTable">
+                      <thead><tr><th>Product</th><th>Category</th><th>Stock Qty</th><th>Low Threshold</th><th>Status</th><th>Quick Adjust</th></tr></thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h3 class="mb-1">Stock Movement Ledger</h3>
+                  <div id="inventoryLogContainer"></div>
+                </div>
+              </div>
+
+              <!-- 10. CATEGORIES -->
+              <div class="admin-pane" id="pane-categories">
+                <div class="card">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128193; Product Categories</h2>
+                      <p class="text-sm mb-0">Add, edit, reorder, hide/show, or delete homepage &amp; catalogue categories.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-secondary btn-sm" id="addCategoryBtn">+ Add Category</button>
+                      <button type="button" class="btn btn-primary btn-sm" id="saveCategoriesBtn">Save &amp; Publish Categories</button>
+                    </div>
+                  </div>
+                  <div id="adminCategoriesEditor"></div>
+                </div>
+              </div>
+
+              <!-- 11. MEDIA MANAGER -->
+              <div class="admin-pane" id="pane-media">
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128444;&#65039; Media Manager (Images, Banners &amp; Videos)</h2>
+                      <p class="text-sm mb-0">Drag &amp; drop or select product images, banners, or videos (<code>PNG, JPG, WEBP, GIF, MP4, WEBM</code> up to 15 MB).</p>
+                    </div>
+                    <select class="select" id="mediaFilterSelect" style="width:auto;">
+                      <option value="all">All Media</option>
+                      <option value="uploaded">Uploaded Only</option>
+                      <option value="image">Images</option>
+                      <option value="video">Videos</option>
+                    </select>
+                  </div>
+                  <form id="mediaUploadForm" class="admin-dropzone mb-3">
+                    <p class="text-sm fw-600 mb-1">Drop an image or video here, or choose a file</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+                      <input type="file" id="mediaFileInput" accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,image/*,video/mp4,video/webm" required />
+                      <button type="submit" class="btn btn-primary btn-sm" id="mediaUploadBtn">Upload to Hostinger</button>
+                    </div>
+                    <p class="text-xs text-muted mt-1 mb-0" id="mediaUploadStatus"></p>
+                  </form>
+                  <div id="mediaGalleryGrid" class="admin-media-grid"></div>
+                </div>
+              </div>
+
+              <!-- 12. WEBSITE EDITOR -->
+              <div class="admin-pane" id="pane-website">
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128221; Website Editor &mdash; Homepage &amp; Offer Banner</h2>
+                      <p class="text-sm mb-0">Customize the announcement/offer banner and homepage hero, then publish live to Hostinger.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" id="saveHomepageBtn">Save &amp; Publish Website Content</button>
+                  </div>
+                  <div class="form-grid form-grid-2">
+                    <div class="card" style="background:var(--bg);padding:14px;">
+                      <strong style="display:block;margin-bottom:8px;">Top Offer / Announcement Banner</strong>
+                      <div class="form-grid">
+                        <label class="text-xs fw-700" style="display:flex;align-items:center;gap:8px;">
+                          <input type="checkbox" id="hpPromoEnabled" /> Show Offer Banner on Website
+                        </label>
+                        <div class="field"><label for="hpPromoBadge">Badge Text</label><input class="input" id="hpPromoBadge" type="text" placeholder="BADDI SPECIAL" /></div>
+                        <div class="field"><label for="hpPromoText">Offer / Banner Message</label><input class="input" id="hpPromoText" type="text" /></div>
+                        <div class="form-grid form-grid-2">
+                          <div class="field"><label for="hpPromoLinkText">Link Text</label><input class="input" id="hpPromoLinkText" type="text" placeholder="Design Your Stamp" /></div>
+                          <div class="field"><label for="hpPromoLinkHref">Link URL</label><input class="input" id="hpPromoLinkHref" type="text" placeholder="creator.html" /></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card" style="background:var(--bg);padding:14px;">
+                      <strong style="display:block;margin-bottom:8px;">Homepage Hero Content</strong>
+                      <div class="form-grid">
+                        <div class="field"><label for="hpHeroEyebrow">Hero Eyebrow</label><input class="input" id="hpHeroEyebrow" type="text" /></div>
+                        <div class="field"><label for="hpHeroTitle">Hero Headline (use new line for break)</label><textarea class="textarea" id="hpHeroTitle" rows="2"></textarea></div>
+                        <div class="field"><label for="hpHeroLead">Hero Subtitle / Description</label><textarea class="textarea" id="hpHeroLead" rows="2"></textarea></div>
+                        <div class="form-grid form-grid-2">
+                          <div class="field"><label for="hpHeroCta1">Primary Button</label><input class="input" id="hpHeroCta1" type="text" /></div>
+                          <div class="field"><label for="hpHeroCta2">Secondary Button</label><input class="input" id="hpHeroCta2" type="text" /></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="card">
+                    <div class="flex-between mb-1">
+                      <h3 class="mb-0">Verified Customer Reviews</h3>
+                      <button type="button" class="btn btn-secondary btn-sm" id="addReviewBtn">+ Add Review</button>
+                    </div>
+                    <div id="adminReviewsEditor"></div>
+                    <button type="button" class="btn btn-primary btn-sm mt-2" id="saveReviewsBtn">Save &amp; Publish Reviews</button>
+                  </div>
+                  <div class="card">
+                    <div class="flex-between mb-1">
+                      <h3 class="mb-0">Frequently Asked Questions</h3>
+                      <button type="button" class="btn btn-secondary btn-sm" id="addFaqBtn">+ Add FAQ</button>
+                    </div>
+                    <div id="adminFaqsEditor"></div>
+                    <button type="button" class="btn btn-primary btn-sm mt-2" id="saveFaqsBtn">Save &amp; Publish FAQs</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 13. REPORTS -->
+              <div class="admin-pane" id="pane-reports">
+                <div class="card mb-3">
+                  <div class="flex-between mb-2">
+                    <div>
+                      <h2 class="mb-0">&#128200; Business Reports &amp; Excel/CSV Exports</h2>
+                      <p class="text-sm mb-0">Download Excel-ready CSV files or print PDF summaries from live orders and B2B leads.</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+                      <button type="button" class="btn btn-primary btn-sm" id="exportOrdersCsvBtn">Orders CSV</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="exportCustomersCsvBtn">Customers CSV</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="exportRevenueCsvBtn">Size Revenue CSV</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="printPdfReportBtn">Print / Save PDF Report</button>
+                    </div>
+                  </div>
+                  <div id="reportsBody"></div>
+                </div>
+              </div>
+
+              <!-- 14. SECURITY & STAFF -->
+              <div class="admin-pane" id="pane-security">
+                <div class="grid-2 mb-3">
+                  <div class="card">
+                    <h2 class="mb-1">&#128272; Owner Password &amp; Roles</h2>
+                    <p class="text-xs mb-2">Saves a salted bcrypt hash in Hostinger MySQL (<code>admin_settings</code>) and <code>data/admin_auth.json</code>.</p>
+                    <form id="changePasswordForm" class="form-grid">
+                      <input class="input" id="newAdminPwInput" type="password" minlength="6" placeholder="New owner password (6–64 chars)" required />
+                      <button type="submit" class="btn btn-primary btn-sm">Update Owner Password</button>
+                      <p class="text-xs text-muted mb-0" id="pwChangeStatus"></p>
+                    </form>
+                    <div class="mt-2 text-xs text-muted" style="border-top:1px solid var(--border);padding-top:10px;">
+                      <strong>Role Access Guide:</strong><br>
+                      &bull; <strong>Owner:</strong> Full access (Staff, Passwords, Email, Orders, Site)<br>
+                      &bull; <strong>Manager:</strong> Orders, B2B, Customers, Invoices, Products<br>
+                      &bull; <strong>Production:</strong> Orders, Stamp Designs, Stock updates<br>
+                      &bull; <strong>Viewer:</strong> Read-only dashboard &amp; reports
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <h2 class="mb-1">Add / Edit Staff Account</h2>
+                    <p class="text-xs mb-2">Create or update logins for shop staff. Leave password blank when editing an existing staff member to keep their current password.</p>
+                    <form id="staffForm" class="form-grid">
+                      <div class="form-grid form-grid-2">
+                        <input class="input" id="stfUsername" type="text" required placeholder="Username (e.g. rohit)" />
+                        <input class="input" id="stfFullName" type="text" required placeholder="Full Name" />
+                      </div>
+                      <div class="form-grid form-grid-2">
+                        <select class="select" id="stfRole">
+                          <option value="Manager">Manager</option>
+                          <option value="Production">Production</option>
+                          <option value="Viewer">Viewer</option>
+                        </select>
+                        <input class="input" id="stfPassword" type="password" placeholder="Password (min 6 chars)" />
+                      </div>
+                      <label class="text-xs fw-700" style="display:flex;align-items:center;gap:6px;">
+                        <input type="checkbox" id="stfActive" checked /> Account Active
+                      </label>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm">Save Staff Member</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="staffResetFormBtn">Clear</button>
+                      </div>
+                      <p class="text-xs text-muted mb-0" id="staffFormStatus"></p>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="card mb-3">
+                  <h3 class="mb-1">Staff Members</h3>
+                  <div id="staffListContainer"></div>
+                </div>
+
+                <div class="card">
+                  <div class="flex-between mb-2">
+                    <h3 class="mb-0">Security &amp; Activity Audit Logs</h3>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <input class="input" id="secLogSearchInput" type="search" placeholder="Filter logs..." style="max-width:200px;" />
+                      <button type="button" class="btn btn-secondary btn-sm" id="exportLogsCsvBtn">Export Logs CSV</button>
+                    </div>
+                  </div>
+                  <div id="securityLogsContainer"></div>
+                </div>
+              </div>
+
+              <!-- 15. SETTINGS -->
+              <div class="admin-pane" id="pane-settings">
+                <div class="card mb-3">
+                  <h2 class="mb-1">&#9881;&#65039; Business Details &amp; Contact Information</h2>
+                  <form id="adminBusinessForm" class="form-grid form-grid-2 mt-2">
+                    <div class="field"><label for="bizNameInput">Business Name</label><input class="input" id="bizNameInput" type="text" /></div>
+                    <div class="field"><label for="bizOwnerInput">Owner Name</label><input class="input" id="bizOwnerInput" type="text" /></div>
+                    <div class="field"><label for="bizTaglineInput">Tagline</label><input class="input" id="bizTaglineInput" type="text" /></div>
+                    <div class="field"><label for="bizEmailInput">Public Contact Email</label><input class="input" id="bizEmailInput" type="email" /></div>
+                    <div class="field"><label for="bizPhone1Input">Primary Phone / WhatsApp</label><input class="input" id="bizPhone1Input" type="text" /></div>
+                    <div class="field"><label for="bizWhatsappIntlInput">WhatsApp Intl (no +)</label><input class="input" id="bizWhatsappIntlInput" type="text" placeholder="917814432355" /></div>
+                    <div class="field"><label for="bizPhone2Input">Secondary Phone</label><input class="input" id="bizPhone2Input" type="text" /></div>
+                    <div class="field"><label for="bizHoursMonSat">Mon–Sat Hours</label><input class="input" id="bizHoursMonSat" type="text" /></div>
+                    <div class="field"><label for="bizHoursSun">Sunday Hours</label><input class="input" id="bizHoursSun" type="text" /></div>
+                    <div class="field"><label for="bizAddressInput">Shop Address</label><input class="input" id="bizAddressInput" type="text" /></div>
+                    <div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary btn-sm">Save &amp; Publish Business Details</button></div>
+                  </form>
+                </div>
+
+                <div class="grid-2">
+                  <div class="card">
+                    <h3 class="mb-1">Hostinger Email Notification Settings</h3>
+                    <p class="text-xs mb-2">Configure order alert emails sent via Hostinger PHP <code>mail()</code>.</p>
+                    <form id="emailSettingsForm" class="form-grid">
+                      <label class="text-xs fw-700" style="display:flex;align-items:center;gap:8px;">
+                        <input type="checkbox" id="emEnabled" checked /> Send Email Alerts on New Orders
+                      </label>
+                      <div class="field"><label for="emRecipient">Recipient Email (Owner)</label><input class="input" id="emRecipient" type="email" placeholder="bbrs355@gmail.com" /></div>
+                      <div class="field"><label for="emFromEmail">From Email (Hostinger Domain Mailbox or <code>auto</code>)</label><input class="input" id="emFromEmail" type="text" placeholder="orders@yourdomain.com or auto" /></div>
+                      <div class="field"><label for="emFromName">From Display Name</label><input class="input" id="emFromName" type="text" placeholder="R.S Enterprises Website" /></div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm">Save Email Settings</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="testEmailBtn">Send Test Email</button>
+                      </div>
+                      <p class="text-xs text-muted mb-0" id="emailSettingsStatus"></p>
+                    </form>
+                  </div>
+
+                  <div class="card">
+                    <h3 class="mb-1">Razorpay Payment Gateway</h3>
+                    <p class="text-xs mb-2">Enable online UPI / Cards / NetBanking payments via Razorpay Checkout. Keep Key Secret private on the server.</p>
+                    <form id="razorpaySettingsForm" class="form-grid mb-3" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
+                      <label class="text-xs fw-700" style="display:flex;align-items:center;gap:8px;">
+                        <input type="checkbox" id="rzpEnabled" /> Enable Razorpay Online Checkout
+                      </label>
+                      <div class="field"><label for="rzpKeyId">Razorpay Key ID</label><input class="input" id="rzpKeyId" type="text" placeholder="rzp_live_... or rzp_test_..." /></div>
+                      <div class="field"><label for="rzpKeySecret">Razorpay Key Secret (leave blank to keep existing)</label><input class="input" id="rzpKeySecret" type="password" placeholder="Enter Key Secret" /></div>
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <button type="submit" class="btn btn-primary btn-sm">Save Razorpay Settings</button>
+                        <span class="text-xs text-muted" id="rzpSettingsStatus"></span>
+                      </div>
+                    </form>
+
+                    <h3 class="mb-1">Config Export &amp; JSON Backup</h3>
+                    <p class="text-xs mb-2">Download a full JSON backup, restore data, or export a static <code>config.js</code> file.</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                      <button type="button" class="btn btn-primary btn-sm" id="adminDownloadConfigBtn">Download config.js</button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="exportBackupBtn">Export JSON Backup</button>
+                      <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                        Restore Backup
+                        <input type="file" id="importBackupInput" accept=".json,application/json" style="display:none;" />
+                      </label>
+                      <button type="button" class="btn btn-outline-danger btn-sm" id="resetOverridesBtn">Reset Local Overrides</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DESIGN PREVIEW MODAL -->
+  <div id="designPreviewModal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Stamp Design Preview">
+    <div class="admin-modal-card">
+      <div class="flex-between mb-2">
+        <h3 class="mb-0" id="designModalTitle">Stamp Design Preview</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="designModalCloseBtn">Close</button>
+      </div>
+      <div id="designModalBody"></div>
+    </div>
+  </div>
+
+  <div id="adminToast" class="toast-banner" style="display:none;position:fixed;bottom:24px;right:24px;z-index:999;background:var(--navy-900);color:#fff;padding:12px 18px;border-radius:8px;box-shadow:var(--shadow-lg);font-size:13px;font-weight:600;"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

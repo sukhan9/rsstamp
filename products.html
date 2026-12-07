@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Stamp Sizes | R.S Enterprises Baddi</title>
+  <meta name="description" content="Search and compare Sun Stamper Japan pre-ink stamps, custom rubber stamps, 15 official sizes (₹240–₹950 M.R.P.), ready-made stamps, Brass Pharma Dies, Rubber Stereo Batch & consumables in Baddi." />
+  <link rel="canonical" href="https://rsstamp.com/products.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <div class="eyebrow">Catalogue &bull; Baddi</div>
+        <h1>Products &amp; Official Stamp Sizes</h1>
+        <p>Browse our complete range of pre-ink stamps, custom rubber stamps, ready-made office stamps, pharmaceutical dies, and industrial consumables. All stamp prices are shown as M.R.P. in ₹.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- SEARCH, FILTERS & SORT -->
+        <div class="card mb-3" style="padding:16px;">
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
+            <div class="field">
+              <label for="catalogSearchInput">Instant Search</label>
+              <input class="input" id="catalogSearchInput" type="search" placeholder="Search stamp, Type-A, brass, ink..." />
+            </div>
+            <div class="field">
+              <label for="catalogCategorySelect">Category</label>
+              <select class="select" id="catalogCategorySelect">
+                <option value="All">All Categories</option>
+                <option value="Custom Pre-Ink Stamps">Custom Pre-Ink Stamps</option>
+                <option value="Rubber Stamps">Rubber Stamps</option>
+                <option value="Pocket Stamps">Pocket Stamps</option>
+                <option value="Pharmaceutical Products">Pharmaceutical Products</option>
+                <option value="Industrial Consumables">Industrial Consumables</option>
+                <option value="Stamp Refilling">Stamp Refilling</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="catalogPriceSelect">Price Range</label>
+              <select class="select" id="catalogPriceSelect">
+                <option value="All">All Prices</option>
+                <option value="under350">Under ₹350</option>
+                <option value="350to500">₹350 – ₹500</option>
+                <option value="above500">Above ₹500</option>
+                <option value="quote">Quotation / Ask Price</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="catalogSortSelect">Sort By</label>
+              <select class="select" id="catalogSortSelect">
+                <option value="featured">Featured Order</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding-top:12px;border-top:1px solid var(--border);">
+            <div id="catalogInkSwatches"></div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm" id="viewGridBtn">Grid View</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="viewListBtn">List View</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS LISTING -->
+        <div id="catalogProductsGrid" class="grid-3"></div>
+
+        <!-- COMPARISON TRAY -->
+        <div class="card mt-3" id="compareTray" style="display:none;background:var(--royal-50);border-color:var(--royal-100);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <strong>Compare Selected Items (<span id="compareCount">0</span>/3)</strong>
+              <span class="text-xs text-muted" style="margin-left:8px;">Compare dimensions, M.R.P., and refilling rates side-by-side</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearCompareBtn">Clear Comparison</button>
+          </div>
+          <div class="table-wrap mt-1">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Category / Shape</th><th>Dimensions</th><th>M.R.P. / Price</th><th>Refilling</th><th>Action</th></tr></thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECENTLY VIEWED -->
+        <div class="mt-3" id="recentlyViewedSection" style="display:none;">
+          <h3>Recently Viewed</h3>
+          <div class="grid-4 mt-1" id="recentlyViewedGrid"></div>
+        </div>
+
+        <!-- ALL 15 STAMP SIZES -->
+        <div class="mt-4" id="sizes-section" style="padding-top:32px;border-top:1px solid var(--border);">
+          <div class="section-head section-head-row">
+            <div>
+              <h2>Official Sun Stamper &amp; Rubber Stamp Sizes (15 Sizes)</h2>
+              <p class="mb-0">Filter by shape or size, compare M.R.P. vs refilling rates, and customise directly in the Studio.</p>
+              <button type="button" class="btn btn-outline btn-sm mt-1" id="openCatalogSizeChartBtn">View Official Size Chart Image</button>
+            </div>
+            <div class="profession-pills" role="group" aria-label="Filter stamp sizes by shape">
+              <button type="button" class="pill-btn active" data-shape-filter="All">All Shapes</button>
+              <button type="button" class="pill-btn" data-shape-filter="rectangle">Rectangle</button>
+              <button type="button" class="pill-btn" data-shape-filter="round">Round</button>
+              <button type="button" class="pill-btn" data-shape-filter="oval">Oval</button>
+              <button type="button" class="pill-btn" data-shape-filter="square">Square</button>
+            </div>
+          </div>
+
+          <div class="card mb-3" id="catalogSizeChartPanel" style="display:none;padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Sun Stamper &mdash; R.S Enterprises Official Size Chart</strong>
+              <button type="button" class="btn btn-ghost btn-sm" id="closeCatalogSizeChartBtn">Close</button>
+            </div>
+            <img src="images/size-chart.webp" alt="Sun Stamper R.S Enterprises size chart" style="width:100%;height:auto;border-radius:8px;" />
+          </div>
+
+          <div class="grid-3 mb-3" id="catalogSizesGrid"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Size</th>
+                  <th>Type</th>
+                  <th>Dimensions</th>
+                  <th>Shape</th>
+                  <th>M.R.P.</th>
+                  <th>Refilling</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="catalogSizesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- READY-MADE STAMPS -->
+        <div class="mt-4" id="ready-made" style="padding-top:32px;border-top:1px solid var(--border);">
+          <h2>Ready-Made Office Stamps</h2>
+          <p>Standard ready-made office stamps available for immediate pickup or WhatsApp order.</p>
+          <div class="grid-3 mt-2" id="catalogReadyMadeGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="productQuickViewModal" aria-hidden="true" role="dialog" aria-label="Product Quick View">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="qvTitle">Product Quick View</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeQuickViewBtn">Close &times;</button>
+      </div>
+      <div class="modal-body" id="qvBody"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

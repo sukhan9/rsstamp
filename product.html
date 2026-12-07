@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | R.S Enterprises Baddi</title>
+  <meta name="description" content="Technical specifications, available dimensions, M.R.P. pricing, refilling info, and customisation options from R.S Enterprises, Baddi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <nav aria-label="Breadcrumb" class="text-sm text-muted mb-2">
+          <a href="index.html">Home</a> &rsaquo; <a href="products.html">Products</a> &rsaquo; <span id="pdBreadcrumbName">Product Details</span>
+        </nav>
+
+        <div id="productDetailRoot"></div>
+
+        <div class="mt-4" style="padding-top:32px;border-top:1px solid var(--border);">
+          <h2>Related Products</h2>
+          <div class="grid-3 mt-2" id="pdRelatedGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pdZoomModal" aria-hidden="true" role="dialog" aria-label="Zoomed Product Image">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="pdZoomTitle">Product Image</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="closePdZoomBtn">Close &times;</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="pdZoomImg" src="" alt="" style="max-width:100%;height:auto;margin:0 auto;border-radius:8px;" />
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
