@@ -197,29 +197,48 @@ p {
   color: #CBD5E1;
   font-size: 0.78rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.utility-inner {
+  overflow: hidden;
+  white-space: nowrap;
+  height: 36px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 18px;
-  min-height: 36px;
-  padding: 5px 0;
 }
 
-.utility-group {
+.utility-marquee-track {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  width: max-content;
+  will-change: transform;
+  animation: utilityTicker 26s linear infinite;
+}
+
+.utility-bar:hover .utility-marquee-track,
+.utility-bar:focus-within .utility-marquee-track {
+  animation-play-state: paused;
+}
+
+.utility-marquee-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+  white-space: nowrap;
+}
+
+.utility-sep {
+  color: rgba(203, 213, 225, 0.45);
+}
+
+@keyframes utilityTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .utility-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .utility-bar a:hover {
@@ -252,14 +271,14 @@ p {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
   min-width: 0;
   flex-shrink: 0;
 }
 
 .brand-monogram {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 44px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -269,24 +288,28 @@ p {
   min-width: 0;
 }
 
-.brand-text strong {
+.brand-text strong,
+.rs-logo-wordmark {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 1rem;
+  font-family: 'Plus Jakarta Sans', 'Trebuchet MS', sans-serif;
+  font-size: 1.24rem;
   font-weight: 800;
-  color: var(--navy-900);
+  font-style: italic;
+  color: #0072B5;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.05;
 }
 
-.brand-text span {
+.brand-text span,
+.rs-logo-tagline {
   display: block;
-  font-size: 0.7rem;
-  color: var(--muted);
-  font-weight: 500;
+  font-size: 0.66rem;
+  color: #1E293B;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-top: 1px;
 }
 
 .desktop-nav {
@@ -1427,13 +1450,17 @@ p {
 }
 
 @media (max-width: 767px) {
-  .utility-inner {
-    font-size: 0.72rem;
-    gap: 4px 10px;
-    padding: 6px 0;
+  .utility-bar {
+    font-size: 0.73rem;
+    height: 34px;
   }
-  .brand-text span {
-    display: none;
+  .brand-text strong,
+  .rs-logo-wordmark {
+    font-size: 1.06rem;
+  }
+  .brand-text span,
+  .rs-logo-tagline {
+    font-size: 0.56rem;
   }
   .section {
     padding: 40px 0;

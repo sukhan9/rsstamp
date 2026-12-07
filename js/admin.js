@@ -1330,10 +1330,12 @@
       return '<tr><td>' + (idx + 1) + '. ' + esc(it.desc || "Custom Stamp") + '</td><td>' + it.qty + '</td><td>₹' + it.rate.toLocaleString("en-IN") + '</td><td>₹' + (it.qty * it.rate).toLocaleString("en-IN") + '</td></tr>';
     }).join("");
 
+    var logoSvg = (window.RS_UTILS && window.RS_UTILS.getBrandMarkSvg) ? window.RS_UTILS.getBrandMarkSvg(false) : "";
     sheet.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap;border-bottom:2px solid #0B1F3A;padding-bottom:14px;">' +
-      '<div><h2 style="margin:0;color:#0B1F3A;">' + esc(b.name) + '</h2>' +
-      '<p class="text-xs mb-0" style="color:#475467;">' + esc(b.tagline) + '<br>' + esc(b.addressPrimary) + '<br>Phone: ' + esc(b.phonePrimary) + ' | ' + esc(b.email) + '</p></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap;border-bottom:2px solid #0072B5;padding-bottom:14px;">' +
+      '<div style="display:flex;align-items:start;gap:8px;">' + logoSvg +
+      '<div><h2 style="margin:0;color:#0072B5;font-style:italic;font-weight:800;">R.S.Enterprises</h2>' +
+      '<p class="text-xs mb-0" style="color:#475467;">(' + esc(b.tagline) + ')<br>' + esc(b.addressPrimary) + '<br>Phone: ' + esc(b.phonePrimary) + ' | ' + esc(b.email) + '</p></div></div>' +
       '<div style="text-align:right;"><span class="badge badge-navy">' + (c.gstPct > 0 ? "TAX INVOICE" : "BILL / ESTIMATE") + '</span> ' +
       '<span class="badge ' + payCls + '">' + esc(payStatus) + '</span>' +
       '<p class="text-xs mt-1 mb-0"><strong>Invoice #:</strong> ' + esc(invNo) + '<br><strong>Date:</strong> ' + esc(invDate) + '</p></div>' +

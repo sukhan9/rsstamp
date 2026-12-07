@@ -48,13 +48,21 @@ window.RS_UTILS = (function () {
       .replace(/'/g, "&#39;");
   }
 
-  function getMonogramSvg() {
+  function getBrandMarkSvg(isDarkBg) {
+    var fill = isDarkBg ? "#38BDF8" : "#0072B5";
     return (
-      '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<rect x="1" y="1" width="38" height="38" rx="9" fill="#0B1F3A" stroke="#155EEF" stroke-width="1.5"/>' +
-      '<rect x="5" y="5" width="30" height="30" rx="6" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>' +
-      '<text x="20" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.5">RS</text>' +
-      '<rect x="10" y="29" width="20" height="2" rx="1" fill="#DC2626"/>' +
+      '<svg width="38" height="46" viewBox="0 0 42 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<ellipse cx="30" cy="9.5" rx="7.8" ry="3.8" transform="rotate(-14 30 9.5)" fill="' + fill + '"/>' +
+      '<ellipse cx="18.5" cy="13.2" rx="5.5" ry="3.0" transform="rotate(-28 18.5 13.2)" fill="' + fill + '"/>' +
+      '<ellipse cx="11.5" cy="18.8" rx="4.2" ry="2.4" transform="rotate(-44 11.5 18.8)" fill="' + fill + '"/>' +
+      '<ellipse cx="8.0" cy="25.4" rx="3.3" ry="2.0" transform="rotate(-60 8.0 25.4)" fill="' + fill + '"/>' +
+      '<ellipse cx="7.4" cy="32.0" rx="2.7" ry="1.7" transform="rotate(-74 7.4 32.0)" fill="' + fill + '"/>' +
+      '<ellipse cx="9.6" cy="37.8" rx="2.2" ry="1.4" transform="rotate(-42 9.6 37.8)" fill="' + fill + '"/>' +
+      '<ellipse cx="13.8" cy="42.0" rx="1.8" ry="1.2" transform="rotate(-18 13.8 42.0)" fill="' + fill + '"/>' +
+      '<ellipse cx="18.8" cy="44.7" rx="1.4" ry="1.0" transform="rotate(-6 18.8 44.7)" fill="' + fill + '"/>' +
+      '<circle cx="23.6" cy="46.2" r="1.15" fill="' + fill + '"/>' +
+      '<circle cx="27.8" cy="47.0" r="0.95" fill="' + fill + '"/>' +
+      '<circle cx="31.5" cy="47.4" r="0.75" fill="' + fill + '"/>' +
       "</svg>"
     );
   }
@@ -124,30 +132,34 @@ window.RS_UTILS = (function () {
           (hp.promoLinkText ? ' <a href="' + escapeHtml(hp.promoLinkHref || 'creator.html') + '" style="color:#fff;text-decoration:underline;margin-left:8px;font-weight:700;">' + escapeHtml(hp.promoLinkText) + ' &rarr;</a>' : '') +
           '</div>'
         : '';
+      var utilityItemsHtml =
+        '<span class="utility-item">' +
+        '  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
+        "  Opp. S P Office, Baddi-Brotiwala Rd, Baddi 174103" +
+        "</span>" +
+        '<span class="utility-sep" aria-hidden="true">&bull;</span>' +
+        '<a class="utility-item" href="tel:' + b.phonePrimaryRaw + '">Call / WhatsApp: ' + b.phonePrimary + "</a>" +
+        '<span class="utility-sep" aria-hidden="true">&bull;</span>' +
+        '<a class="utility-item" href="tel:' + (b.phoneSecondaryRaw || "+919501868925") + '">Call: ' + b.phoneSecondary + "</a>" +
+        '<span class="utility-sep" aria-hidden="true">&bull;</span>' +
+        '<a class="utility-item" href="mailto:' + escapeHtml(b.email) + '">' + escapeHtml(b.email) + "</a>" +
+        '<span class="utility-sep" aria-hidden="true">&bull;</span>';
+
       headerHost.innerHTML =
         '<a class="skip-link" href="#main-content">Skip to main content</a>' + promoHtml +
         '<div class="utility-bar">' +
-        '  <div class="container utility-inner">' +
-        '    <div class="utility-group">' +
-        '      <span class="utility-item">' +
-        '        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' +
-        "        Opp. S P Office, Baddi-Brotiwala Rd, Baddi 174103" +
-        "      </span>" +
-        "    </div>" +
-        '    <div class="utility-group">' +
-        '      <a class="utility-item" href="tel:' + b.phonePrimaryRaw + '">Call / WhatsApp: ' + b.phonePrimary + "</a>" +
-        '      <a class="utility-item" href="tel:' + (b.phoneSecondaryRaw || "+919501868925") + '">Call: ' + b.phoneSecondary + "</a>" +
-        '      <span class="utility-item">' + escapeHtml(b.hours.short) + "</span>" +
-        "    </div>" +
+        '  <div class="utility-marquee-track">' +
+        '    <div class="utility-marquee-group">' + utilityItemsHtml + "</div>" +
+        '    <div class="utility-marquee-group" aria-hidden="true">' + utilityItemsHtml + "</div>" +
         "  </div>" +
         "</div>" +
         '<header class="site-header">' +
         '  <div class="container header-inner">' +
-        '    <a class="brand" href="index.html">' +
-        '      <div class="brand-monogram">' + getMonogramSvg() + "</div>" +
+        '    <a class="brand" href="index.html" aria-label="R.S.Enterprises Home">' +
+        '      <div class="brand-monogram">' + getBrandMarkSvg(false) + "</div>" +
         '      <div class="brand-text">' +
-        "        <strong>" + escapeHtml(b.name) + "</strong>" +
-        "        <span>" + escapeHtml(b.tagline) + "</span>" +
+        '        <strong class="rs-logo-wordmark">R.S.Enterprises</strong>' +
+        '        <span class="rs-logo-tagline">(Solutions of Marking, Coding &amp; Printing)</span>' +
         "      </div>" +
         "    </a>" +
         '    <nav class="desktop-nav" aria-label="Main navigation">' +
@@ -274,9 +286,9 @@ window.RS_UTILS = (function () {
         '  <div class="container">' +
         '    <div class="footer-grid">' +
         "      <div>" +
-        '        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">' +
-        getMonogramSvg() +
-        "          <div><h3 style='margin:0;'>" + escapeHtml(b.name) + "</h3><span class='text-xs'>" + escapeHtml(b.tagline) + "</span></div>" +
+        '        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">' +
+        getBrandMarkSvg(true) +
+        '          <div><h3 style="margin:0;color:#38BDF8;font-style:italic;font-weight:800;font-size:1.15rem;letter-spacing:-0.01em;">R.S.Enterprises</h3><span class="text-xs" style="color:#CBD5E1;">(Solutions of Marking, Coding &amp; Printing)</span></div>' +
         "        </div>" +
         '        <p>Owner: ' + escapeHtml(b.owner) + " &middot; " + escapeHtml(b.category) + "</p>" +
         "        <p>" + b.rating.stars + " / 5 from " + b.rating.reviewCount + ' Google Reviews &middot; &ldquo;' + escapeHtml(b.rating.summary) + "&rdquo;</p>" +
@@ -335,6 +347,7 @@ window.RS_UTILS = (function () {
     buildMailtoUrl: buildMailtoUrl,
     escapeHtml: escapeHtml,
     renderInkSwatchesHTML: renderInkSwatchesHTML,
+    getBrandMarkSvg: getBrandMarkSvg,
     injectHeaderAndFooter: injectHeaderAndFooter,
     saveEnquiryRecord: saveEnquiryRecord,
     submitOrderToServer: submitOrderToServer
